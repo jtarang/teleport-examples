@@ -1,0 +1,30 @@
+# Teleport database agent configuration file.
+# Configuration reference: https://goteleport.com/docs/reference/agent-services/database-access-reference/configuration/
+#
+
+version: v3
+teleport:
+  nodename: "docker-db-proxy"
+  data_dir: "/var/lib/teleport"
+  proxy_server: "exmaple.teleport.sh:443"
+  # Generate Auth Token (defualt ttl: 5 minutes)
+  # tctl tokens add --type=db --ttl 5m --format text
+  auth_token: "1ffcEXAMPLETOKEN"
+
+db_service:
+  enabled: true
+  databases:
+  - name: "postgres-local"
+    protocol: "postgres"
+    # Modify the URI with you private endpoint
+    uri: "postgres_ssl:5432"
+    static_labels:
+      "db": "postgres"
+      "env": "local"
+
+auth_service:
+  enabled: "no"
+ssh_service:
+  enabled: "no"
+proxy_service:
+  enabled: "no"
